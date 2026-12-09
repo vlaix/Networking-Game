@@ -125,7 +125,7 @@ public class PlayerController : NetworkBehaviour
 
         if (rb != null)
         {
-            rb.velocity = Vector3.zero;
+            rb.linearVelocity = Vector3.zero;
         }
 
         int myTimeMs = Mathf.RoundToInt(elapsedTime * 1000f);
@@ -167,7 +167,7 @@ public class PlayerController : NetworkBehaviour
 
         if (rb != null)
         {
-            rb.velocity = Vector3.zero;
+            rb.linearVelocity = Vector3.zero;
         }
     }
 
@@ -202,7 +202,7 @@ public class PlayerController : NetworkBehaviour
         {
             // Jika mati, reset timer dan balikkan ke posisi awal
             transform.position = new Vector3(-9f, 3f, 0f);
-            rb.velocity = Vector3.zero;
+            rb.linearVelocity = Vector3.zero;
             CmdResetHealth();
             ResetAndStartTimer();
         }

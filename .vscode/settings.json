@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "Networking-Game.sln"
+    "dotnet.defaultSolution": "Networking-Game.slnx"
 }
