@@ -65,18 +65,23 @@ public class LeaderboardManager : MonoBehaviour
             if (request.result == UnityWebRequest.Result.Success)
             {
                 string json = request.downloadHandler.text;
-                Debug.Log($"[LeaderboardManager] Data leaderboard berhasil dimuat: {json}");
+                Debug.Log($"[LeaderboardManager] Data leaderboard per level berhasil dimuat: {json}");
 
                 LeaderboardResponse response = JsonUtility.FromJson<LeaderboardResponse>(json);
 
-                if (response != null && response.data != null)
+                if (response != null && response.data != null && response.data.Count > 0)
                 {
                     PopulateScrollView(response.data);
+                }
+                else
+                {
+                    PopulateScrollView(ScoreManager.GetLocalPerLevelLeaderboard());
                 }
             }
             else
             {
-                Debug.LogError($"[LeaderboardManager] Gagal mengambil leaderboard: {request.error}");
+                Debug.LogWarning($"[LeaderboardManager] Backend offline, menampilkan cache lokal: {request.error}");
+                PopulateScrollView(ScoreManager.GetLocalPerLevelLeaderboard());
             }
         }
     }

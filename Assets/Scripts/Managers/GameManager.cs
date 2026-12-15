@@ -10,8 +10,11 @@ public class GameManager : NetworkBehaviour
     // Event mengirim bool isTeamWin dan int finalTimeMs
     public event Action<bool, int> OnGameOver;
 
+    public int LastClearPlayerCount { get; private set; } = 1;
+
     // Catatan netId pemain yang sudah berada di finish line
     private readonly HashSet<uint> playersAtFinish = new HashSet<uint>();
+    private bool isChangingScene;
 
     private void Awake()
     {
@@ -52,7 +55,17 @@ public class GameManager : NetworkBehaviour
     public void TriggerGameOver(bool isTeamWin, int finalTimeMs = 0)
     {
         if (!isServer) return;
-        RpcNotifyGameOver(isTeamWin, finalTimeMs);
+        int totalPlayers = Mathf.Max(1, NetworkServer.connections.Count);
+        RpcNotifyGameOver(isTeamWin, finalTimeMs, totalPlayers);
+    }
+
+    public void ServerLoadNextScene(string sceneName)
+    {
+        if (!isServer || isChangingScene || string.IsNullOrEmpty(sceneName)) return;
+
+        isChangingScene = true;
+        playersAtFinish.Clear();
+        NetworkManager.singleton.ServerChangeScene(sceneName);
     }
 
     [ClientRpc]
@@ -69,8 +82,9 @@ public class GameManager : NetworkBehaviour
     }
 
     [ClientRpc]
-    private void RpcNotifyGameOver(bool isTeamWin, int finalTimeMs)
+    private void RpcNotifyGameOver(bool isTeamWin, int finalTimeMs, int playerCount)
     {
+        LastClearPlayerCount = Mathf.Max(1, playerCount);
         OnGameOver?.Invoke(isTeamWin, finalTimeMs);
     }
 }

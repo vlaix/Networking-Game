@@ -12,6 +12,8 @@ public class SharedCamera : MonoBehaviour
 
     private void LateUpdate()
     {
+        activePlayers.RemoveAll(t => t == null);
+
         // Jika tidak ada pemain, kamera diam
         if (activePlayers.Count == 0) return;
 

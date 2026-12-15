@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RuleSet Name="Mirror.Transports Unity 6.6 Rules" Description="Suppress Unity 6.6 analyzer warnings in third-party Mirror.Transports" ToolsVersion="10.0">
+  <Rules AnalyzerId="Unity.Analyzers.Common" RuleNamespace="Unity.Analyzers.Common">
+    <Rule Id="UAC0009" Action="None" />
+    <Rule Id="UAC1001" Action="None" />
+  </Rules>
+</RuleSet>
